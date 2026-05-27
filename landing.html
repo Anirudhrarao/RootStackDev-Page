@@ -1,0 +1,2137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RootStack — Anirudh | Full Stack Developer</title>
+  
+  <!-- Premium Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    /* CSS CUSTOM PROPERTIES (Kundali Aligned Color Palette) */
+    :root {
+      --bg-primary: #0a0a0a;       /* Deep Saturnian Black */
+      --bg-secondary: #0d1117;     /* Dark Navy Depth */
+      --accent-primary: #00ff88;   /* Electric Green (Mercury/Tech) */
+      --accent-secondary: #c9a84c; /* Golden Sun (Success/Authority) */
+      --accent-purple: #7c3aed;    /* Ketu Purple (Spiritual Depth - Used Sparingly) */
+      --text-primary: #e8dcc8;      /* Warm White (Refined, Premium) */
+      --text-dim: #6b7280;          /* Muted Grey */
+      --font-headline: 'Cinzel', serif;
+      --font-body: 'Inter', sans-serif;
+      --transition-premium: all 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    /* BASE STYLING */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      user-select: none;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      font-family: var(--font-body);
+      overflow-x: hidden;
+    }
+
+    body {
+      overflow-x: hidden;
+      cursor: none; /* Custom premium cursor */
+    }
+
+    a, button {
+      cursor: none;
+    }
+
+    /* CUSTOM SCROLLBAR */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: var(--bg-primary);
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #1f2937;
+      border-radius: 4px;
+      transition: var(--transition-premium);
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: var(--accent-primary);
+    }
+
+    /* TYPOGRAPHY - WARRIOR & EXALTED MARS ENERGY */
+    h1, h2, h3, h4 {
+      font-family: var(--font-headline);
+      font-weight: 800;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      line-height: 1.2;
+    }
+
+    p {
+      line-height: 1.8;
+      color: var(--text-dim);
+      font-size: 1.05rem;
+    }
+
+    /* CUSTOM CURSOR EFFECT */
+    .custom-cursor {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 8px;
+      height: 8px;
+      background-color: var(--accent-primary);
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 9999;
+      transform: translate(-50%, -50%);
+      transition: width 0.2s, height 0.2s, background-color 0.2s;
+    }
+
+    .custom-cursor-glow {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 40px;
+      height: 40px;
+      border: 1px solid rgba(0, 255, 136, 0.3);
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 9998;
+      transform: translate(-50%, -50%);
+      background: radial-gradient(circle, rgba(0,255,136,0.05) 0%, rgba(0,255,136,0) 70%);
+      transition: transform 0.1s ease-out;
+    }
+
+    /* PAGE LOADER */
+    #loader {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      background-color: var(--bg-primary);
+      z-index: 10000;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .loader-content {
+      text-align: center;
+    }
+
+    .loader-logo {
+      font-family: var(--font-headline);
+      font-size: 2.5rem;
+      letter-spacing: 0.3em;
+      color: var(--accent-secondary);
+      margin-bottom: 2rem;
+      position: relative;
+      font-weight: 900;
+      text-shadow: 0 0 20px rgba(201, 168, 76, 0.2);
+    }
+
+    .loader-bar-container {
+      width: 250px;
+      height: 2px;
+      background: rgba(232, 220, 200, 0.1);
+      position: relative;
+      overflow: hidden;
+      margin: 0 auto;
+    }
+
+    .loader-bar {
+      width: 0%;
+      height: 100%;
+      background: linear-gradient(90deg, var(--accent-primary), var(--accent-secondary));
+      position: absolute;
+      top: 0;
+      left: 0;
+      animation: loadProgress 2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    @keyframes loadProgress {
+      0% { width: 0%; }
+      50% { width: 40%; }
+      100% { width: 100%; }
+    }
+
+    /* STRUCTURE & GRID LAYOUTS (Makara Lagna Discipline) */
+    .section-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 8rem 2rem;
+      position: relative;
+    }
+
+    /* HEADER & NAVIGATION */
+    header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      z-index: 1000;
+      background: rgba(10, 10, 10, 0.8);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(232, 220, 200, 0.05);
+      transition: var(--transition-premium);
+    }
+
+    .nav-container {
+      max-width: 1400px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.5rem 2rem;
+    }
+
+    .logo {
+      font-family: var(--font-headline);
+      font-size: 1.5rem;
+      color: var(--text-primary);
+      text-decoration: none;
+      letter-spacing: 0.2em;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .logo span {
+      color: var(--accent-primary);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2.5rem;
+    }
+
+    .nav-links a {
+      color: var(--text-dim);
+      text-decoration: none;
+      font-family: var(--font-headline);
+      font-size: 0.8rem;
+      letter-spacing: 0.15em;
+      transition: var(--transition-premium);
+      position: relative;
+      padding: 0.5rem 0;
+    }
+
+    .nav-links a:hover, .nav-links a.active {
+      color: var(--accent-primary);
+    }
+
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 0;
+      height: 1px;
+      background-color: var(--accent-primary);
+      transition: var(--transition-premium);
+    }
+
+    .nav-links a:hover::after {
+      width: 100%;
+    }
+
+    /* ASTRO ALIGNMENT PILL */
+    .astro-badge {
+      font-family: var(--font-body);
+      font-size: 0.75rem;
+      color: var(--accent-secondary);
+      border: 1px solid rgba(201, 168, 76, 0.3);
+      padding: 0.4rem 0.8rem;
+      border-radius: 20px;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      background: rgba(201, 168, 76, 0.05);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      transition: var(--transition-premium);
+    }
+
+    .astro-badge:hover {
+      background: rgba(201, 168, 76, 0.15);
+      border-color: var(--accent-secondary);
+      box-shadow: 0 0 15px rgba(201, 168, 76, 0.15);
+    }
+
+    /* HERO SECTION */
+    #hero {
+      position: relative;
+      width: 100%;
+      height: 100vh;
+      background-color: var(--bg-primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    #hero-canvas {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+      max-width: 1000px;
+      padding: 0 2rem;
+    }
+
+    .hero-headline-container {
+      min-height: 120px; /* Prevent layout shift during typing */
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .hero-title {
+      font-size: clamp(2rem, 5vw, 4.5rem);
+      margin-bottom: 1.5rem;
+      line-height: 1.1;
+      color: var(--text-primary);
+      font-weight: 900;
+      text-shadow: 0 4px 20px rgba(0,0,0,0.8);
+    }
+
+    .hero-subtitle {
+      font-size: clamp(1rem, 2vw, 1.4rem);
+      color: var(--accent-secondary);
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      margin-bottom: 3rem;
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 1s ease 1.5s, transform 1s ease 1.5s;
+      font-weight: 600;
+    }
+
+    .hero-subtitle.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .hero-ctas {
+      display: flex;
+      justify-content: center;
+      gap: 1.5rem;
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 1s ease 1.8s, transform 1s ease 1.8s;
+    }
+
+    .hero-ctas.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* PREMIUM CTA BUTTONS */
+    .btn {
+      padding: 1.1rem 2.2rem;
+      font-family: var(--font-headline);
+      font-size: 0.85rem;
+      letter-spacing: 0.15em;
+      text-decoration: none;
+      text-transform: uppercase;
+      border-radius: 4px;
+      transition: var(--transition-premium);
+      position: relative;
+      overflow: hidden;
+      display: inline-block;
+      text-align: center;
+    }
+
+    .btn-primary {
+      border: 1px solid var(--accent-primary);
+      color: var(--accent-primary);
+      background: transparent;
+      box-shadow: 0 0 15px rgba(0, 255, 136, 0.1);
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-primary);
+      color: #000;
+      box-shadow: 0 0 25px rgba(0, 255, 136, 0.4);
+      font-weight: bold;
+    }
+
+    .btn-secondary {
+      border: 1px solid var(--accent-secondary);
+      color: var(--accent-secondary);
+      background: transparent;
+      box-shadow: 0 0 15px rgba(201, 168, 76, 0.1);
+    }
+
+    .btn-secondary:hover {
+      background: var(--accent-secondary);
+      color: #000;
+      box-shadow: 0 0 25px rgba(201, 168, 76, 0.4);
+      font-weight: bold;
+    }
+
+    .scroll-indicator {
+      position: absolute;
+      bottom: 2rem;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      color: var(--text-dim);
+      font-size: 0.75rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+    }
+
+    .scroll-indicator span {
+      width: 2px;
+      height: 30px;
+      background: linear-gradient(180deg, var(--accent-primary), transparent);
+      animation: pulseScroll 2s infinite ease-in-out;
+    }
+
+    @keyframes pulseScroll {
+      0%, 100% { height: 30px; opacity: 0.3; }
+      50% { height: 50px; opacity: 1; }
+    }
+
+    /* SCROLL REVEAL UTILITIES */
+    .reveal-el {
+      opacity: 0;
+      transform: translateY(40px);
+      transition: opacity 1s cubic-bezier(0.16, 1, 0.3, 1), transform 1s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .reveal-el.active {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* SECTION HEADERS */
+    .section-header {
+      margin-bottom: 5rem;
+      position: relative;
+    }
+
+    .section-subtitle {
+      color: var(--accent-primary);
+      font-size: 0.9rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      margin-bottom: 0.5rem;
+      display: block;
+    }
+
+    .section-title {
+      font-size: clamp(2rem, 4vw, 3rem);
+      color: var(--text-primary);
+      position: relative;
+      display: inline-block;
+      padding-bottom: 1rem;
+    }
+
+    .section-title::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 80px;
+      height: 2px;
+      background-color: var(--accent-secondary);
+    }
+
+    /* ABOUT SECTION (Makara discipline) */
+    #about {
+      background-color: var(--bg-secondary);
+      border-top: 1px solid rgba(232, 220, 200, 0.03);
+      border-bottom: 1px solid rgba(232, 220, 200, 0.03);
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      gap: 5rem;
+      align-items: center;
+    }
+
+    .about-left {
+      display: flex;
+      justify-content: center;
+      position: relative;
+    }
+
+    /* Premium Rotating Golden Ring Avatar with Real Photo Integration */
+    .avatar-wrapper {
+      position: relative;
+      width: 320px;
+      height: 320px;
+    }
+
+    .avatar-ring {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      border: 2px dashed var(--accent-secondary);
+      border-radius: 50%;
+      animation: rotateRing 30s linear infinite;
+    }
+
+    .avatar-ring-inner {
+      position: absolute;
+      top: 15px;
+      left: 15px;
+      right: 15px;
+      bottom: 15px;
+      border: 1px solid rgba(0, 255, 136, 0.3);
+      border-radius: 50%;
+      animation: rotateRingInverse 20s linear infinite;
+    }
+
+    .avatar-glow {
+      position: absolute;
+      top: 25px;
+      left: 25px;
+      right: 25px;
+      bottom: 25px;
+      background: radial-gradient(circle, rgba(0,255,136,0.2) 0%, rgba(0,0,0,0) 70%);
+      border-radius: 50%;
+      z-index: 1;
+    }
+
+    /* Profile Photo Wrapper */
+    .avatar-content {
+      position: absolute;
+      top: 30px;
+      left: 30px;
+      right: 30px;
+      bottom: 30px;
+      border-radius: 50%;
+      overflow: hidden;
+      border: 2px solid rgba(232, 220, 200, 0.1);
+      z-index: 2;
+      box-shadow: 0 0 30px rgba(0,0,0,0.8);
+      background: #000;
+    }
+
+    .avatar-content img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 20%;
+      filter: grayscale(40%) contrast(110%) brightness(90%);
+      transition: var(--transition-premium);
+    }
+
+    .avatar-wrapper:hover .avatar-content img {
+      filter: grayscale(0%) contrast(100%) brightness(100%);
+      transform: scale(1.05);
+    }
+
+    /* Sleek Bottom-Centered Text Overlay inside Profile Frame */
+    .avatar-info-overlay {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: linear-gradient(180deg, transparent 0%, rgba(10, 10, 10, 0.95) 80%);
+      padding: 1.5rem 1rem 1rem 1rem;
+      text-align: center;
+      z-index: 3;
+    }
+
+    .avatar-name {
+      font-family: var(--font-headline);
+      font-size: 1.1rem;
+      letter-spacing: 0.15em;
+      color: var(--text-primary);
+    }
+
+    .avatar-title {
+      font-size: 0.7rem;
+      color: var(--accent-primary);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      margin-top: 0.25rem;
+    }
+
+    @keyframes rotateRing {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    @keyframes rotateRingInverse {
+      from { transform: rotate(360deg); }
+      to { transform: rotate(0deg); }
+    }
+
+    /* About details */
+    .about-text {
+      margin-bottom: 3rem;
+    }
+
+    .about-text p {
+      margin-bottom: 1.5rem;
+    }
+
+    .about-highlight {
+      font-size: 1.25rem;
+      color: var(--text-primary);
+      border-left: 3px solid var(--accent-primary);
+      padding-left: 1.5rem;
+      margin-bottom: 2rem;
+      font-style: italic;
+    }
+
+    /* Stats Grid */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 2rem;
+    }
+
+    .stat-card {
+      background: rgba(10, 10, 10, 0.4);
+      border: 1px solid rgba(232, 220, 200, 0.03);
+      padding: 1.5rem;
+      border-radius: 6px;
+      text-align: left;
+      transition: var(--transition-premium);
+    }
+
+    .stat-card:hover {
+      border-color: rgba(0, 255, 136, 0.2);
+      transform: translateY(-5px);
+      background: rgba(10, 10, 10, 0.8);
+    }
+
+    .stat-num {
+      font-family: var(--font-headline);
+      font-size: 2.25rem;
+      color: var(--accent-primary);
+      font-weight: 900;
+      margin-bottom: 0.5rem;
+    }
+
+    .stat-label {
+      font-size: 0.8rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--text-dim);
+    }
+
+    /* SKILLS SECTION ("The Stack" Network Graph - Simplified, Clean, Controlled) */
+    #skills {
+      background-color: var(--bg-primary);
+      position: relative;
+    }
+
+    .skills-wrapper {
+      position: relative;
+      width: 100%;
+      height: 550px;
+      background: rgba(13, 17, 23, 0.5);
+      border: 1px solid rgba(232, 220, 200, 0.03);
+      border-radius: 12px;
+      overflow: hidden;
+      margin-top: 3rem;
+    }
+
+    #skills-canvas {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+    }
+
+    .skills-instruction {
+      position: absolute;
+      bottom: 1.5rem;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 0.75rem;
+      color: var(--text-dim);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      background: rgba(10, 10, 10, 0.8);
+      padding: 0.5rem 1rem;
+      border-radius: 20px;
+      border: 1px solid rgba(232, 220, 200, 0.05);
+      pointer-events: none;
+    }
+
+    /* UPCOMING TUTORIALS */
+    #tutorials {
+      background-color: var(--bg-secondary);
+      border-top: 1px solid rgba(232, 220, 200, 0.03);
+    }
+
+    .tutorials-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2rem;
+    }
+
+    /* Tracing Border Cards */
+    .trace-card {
+      position: relative;
+      background: var(--bg-primary);
+      border-radius: 12px;
+      overflow: hidden;
+      transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+      display: flex;
+      flex-direction: column;
+      animation: floatCard 8s ease-in-out infinite alternate;
+    }
+
+    /* Stagger float animation heights/durations */
+    .trace-card:nth-child(2) { animation-duration: 9s; animation-delay: 0.5s; }
+    .trace-card:nth-child(3) { animation-duration: 10s; animation-delay: 1s; }
+    .trace-card:nth-child(4) { animation-duration: 8.5s; animation-delay: 1.5s; }
+    .trace-card:nth-child(5) { animation-duration: 9.5s; animation-delay: 0.2s; }
+    .trace-card:nth-child(6) { animation-duration: 10.5s; animation-delay: 0.8s; }
+
+    @keyframes floatCard {
+      0% { transform: translateY(0px); }
+      100% { transform: translateY(-8px); }
+    }
+
+    .trace-card::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      background: conic-gradient(from 0deg, transparent, var(--card-glow, var(--accent-primary)), transparent 30%);
+      animation: rotateConic 5s linear infinite;
+      opacity: 0;
+      transition: opacity 0.4s ease;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .trace-card:hover::before {
+      opacity: 1;
+    }
+
+    .trace-card:hover {
+      transform: translateY(-12px) scale(1.015);
+      box-shadow: 0 15px 30px rgba(0,0,0,0.5);
+    }
+
+    @keyframes rotateConic {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+
+    .trace-card-inner {
+      position: relative;
+      background: var(--bg-secondary);
+      margin: 1.5px;
+      padding: 2.5rem 2rem;
+      border-radius: 11px;
+      height: calc(100% - 3px);
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      flex-grow: 1;
+    }
+
+    .card-badge {
+      font-size: 0.75rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--card-glow, var(--accent-primary));
+      font-weight: 600;
+      margin-bottom: 1.5rem;
+      display: inline-block;
+    }
+
+    .card-title {
+      font-size: 1.3rem;
+      color: var(--text-primary);
+      margin-bottom: 1rem;
+      line-height: 1.3;
+    }
+
+    .card-desc {
+      font-size: 0.9rem;
+      color: var(--text-dim);
+      margin-bottom: 2rem;
+    }
+
+    .card-btn {
+      width: 100%;
+      padding: 0.9rem;
+      border: 1px solid rgba(232, 220, 200, 0.1);
+      background: transparent;
+      color: var(--text-primary);
+      font-family: var(--font-headline);
+      font-size: 0.75rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      border-radius: 4px;
+      transition: var(--transition-premium);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .card-btn:hover {
+      border-color: var(--card-glow, var(--accent-primary));
+      background: rgba(232, 220, 200, 0.02);
+      box-shadow: 0 0 15px rgba(255,255,255,0.02);
+    }
+
+    /* FREELANCE SECTION */
+    #freelance {
+      background-color: var(--bg-primary);
+      position: relative;
+      overflow: hidden;
+      border-top: 1px solid rgba(232, 220, 200, 0.03);
+    }
+
+    #freelance-canvas {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 1;
+      opacity: 0.3;
+      pointer-events: none;
+    }
+
+    .freelance-content {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+      max-width: 800px;
+      margin: 0 auto;
+      padding: 4rem 0;
+    }
+
+    .freelance-title {
+      font-size: clamp(2rem, 4vw, 3.5rem);
+      margin-bottom: 1.5rem;
+      color: var(--text-primary);
+    }
+
+    .freelance-sub {
+      color: var(--accent-secondary);
+      font-family: var(--font-headline);
+      font-size: 1.1rem;
+      letter-spacing: 0.2em;
+      margin-bottom: 3rem;
+    }
+
+    /* FOOTER */
+    footer {
+      background-color: #05070a;
+      border-top: 1px solid rgba(232, 220, 200, 0.05);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .footer-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 5rem 2rem;
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+
+    .footer-logo {
+      font-family: var(--font-headline);
+      font-size: 1.8rem;
+      letter-spacing: 0.25em;
+      color: var(--text-primary);
+      margin-bottom: 1rem;
+    }
+
+    .footer-tagline {
+      font-size: 0.9rem;
+      color: var(--accent-primary);
+      letter-spacing: 0.1em;
+      margin-bottom: 2.5rem;
+    }
+
+    .social-links {
+      display: flex;
+      gap: 2.5rem;
+      margin-bottom: 3rem;
+    }
+
+    .social-link {
+      color: var(--text-dim);
+      transition: var(--transition-premium);
+    }
+
+    .social-link svg {
+      width: 24px;
+      height: 24px;
+      fill: currentColor;
+    }
+
+    .social-link:hover {
+      color: var(--accent-secondary);
+      transform: translateY(-5px);
+    }
+
+    .copyright {
+      font-size: 0.8rem;
+      color: #4b5563;
+      letter-spacing: 0.05em;
+    }
+
+    /* Mula Nakshatra background watermark */
+    .mula-watermark {
+      position: absolute;
+      bottom: -10%;
+      right: 5%;
+      width: 400px;
+      height: 400px;
+      opacity: 0.03;
+      pointer-events: none;
+      z-index: 1;
+      transform: rotate(15deg);
+    }
+
+    .mula-watermark svg {
+      width: 100%;
+      height: 100%;
+      fill: var(--accent-secondary);
+    }
+
+    /* INTERACTIVE CUSTOM NOTIFICATION MODAL */
+    .custom-modal {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      background: rgba(5, 7, 10, 0.85);
+      backdrop-filter: blur(15px);
+      z-index: 10001;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .custom-modal.active {
+      opacity: 1;
+      pointer-events: all;
+    }
+
+    .modal-box {
+      background: var(--bg-secondary);
+      border: 1px solid rgba(201, 168, 76, 0.2);
+      max-width: 500px;
+      width: 90%;
+      padding: 3rem 2.5rem;
+      border-radius: 12px;
+      text-align: center;
+      position: relative;
+      transform: translateY(30px);
+      transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+      box-shadow: 0 20px 50px rgba(0,0,0,0.8);
+    }
+
+    .custom-modal.active .modal-box {
+      transform: translateY(0);
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 1.5rem;
+      right: 1.5rem;
+      background: none;
+      border: none;
+      color: var(--text-dim);
+      font-size: 1.5rem;
+      cursor: none;
+      transition: var(--transition-premium);
+    }
+
+    .modal-close:hover {
+      color: var(--accent-primary);
+    }
+
+    .modal-title {
+      font-size: 1.8rem;
+      color: var(--accent-secondary);
+      margin-bottom: 1rem;
+    }
+
+    .modal-desc {
+      color: var(--text-dim);
+      margin-bottom: 2rem;
+      font-size: 0.95rem;
+    }
+
+    .modal-form {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .modal-input {
+      background: var(--bg-primary);
+      border: 1px solid rgba(232, 220, 200, 0.1);
+      padding: 1rem;
+      border-radius: 4px;
+      color: var(--text-primary);
+      font-family: var(--font-body);
+      font-size: 0.95rem;
+      width: 100%;
+      outline: none;
+      transition: var(--transition-premium);
+    }
+
+    .modal-input:focus {
+      border-color: var(--accent-primary);
+      box-shadow: 0 0 10px rgba(0, 255, 136, 0.15);
+    }
+
+    /* ASTROLOGY DETAILS PANEL */
+    #astro-sidebar {
+      position: fixed;
+      top: 0;
+      right: -450px;
+      width: 450px;
+      max-width: 100%;
+      height: 100vh;
+      background: var(--bg-secondary);
+      border-left: 1px solid rgba(201, 168, 76, 0.15);
+      z-index: 1002;
+      box-shadow: -20px 0 50px rgba(0,0,0,0.9);
+      padding: 4rem 3rem;
+      overflow-y: auto;
+      transition: right 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    #astro-sidebar.active {
+      right: 0;
+    }
+
+    .sidebar-close {
+      position: absolute;
+      top: 2rem;
+      left: 2rem;
+      background: none;
+      border: none;
+      color: var(--text-dim);
+      font-size: 1.5rem;
+      cursor: none;
+      transition: var(--transition-premium);
+    }
+
+    .sidebar-close:hover {
+      color: var(--accent-secondary);
+    }
+
+    .astro-title {
+      color: var(--accent-secondary);
+      font-size: 1.8rem;
+      margin-bottom: 2.5rem;
+      margin-top: 1rem;
+    }
+
+    .astro-item {
+      margin-bottom: 2rem;
+      border-bottom: 1px solid rgba(232, 220, 200, 0.05);
+      padding-bottom: 1.5rem;
+    }
+
+    .astro-item-header {
+      font-family: var(--font-headline);
+      color: var(--accent-primary);
+      font-size: 1.1rem;
+      margin-bottom: 0.5rem;
+      letter-spacing: 0.1em;
+    }
+
+    .astro-item-desc {
+      color: var(--text-dim);
+      font-size: 0.95rem;
+    }
+
+    /* RESPONSIVE DESIGN (Highly Adaptable, Fluid Widths) */
+    @media (max-width: 1024px) {
+      .about-grid {
+        grid-template-columns: 1fr;
+        gap: 3.5rem;
+      }
+      .tutorials-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 768px) {
+      .nav-links {
+        display: none; /* Keep it clean on mobile */
+      }
+      .tutorials-grid {
+        grid-template-columns: 1fr;
+      }
+      #astro-sidebar {
+        width: 100%;
+      }
+      .hero-title {
+        font-size: 2.5rem;
+      }
+      .hero-ctas {
+        flex-direction: column;
+        gap: 1rem;
+      }
+      .btn {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Custom Cursor Elements -->
+  <div class="custom-cursor" id="cc-dot"></div>
+  <div class="custom-cursor-glow" id="cc-glow"></div>
+
+  <!-- Page Loader (Roots growing visual identity) -->
+  <div id="loader">
+    <div class="loader-content">
+      <div class="loader-logo">ROOTSTACK</div>
+      <div class="loader-bar-container">
+        <div class="loader-bar"></div>
+      </div>
+      <p style="margin-top: 1.5rem; font-size: 0.8rem; letter-spacing: 0.2em; text-transform: uppercase;">Tracing the Origin...</p>
+    </div>
+  </div>
+
+  <!-- Header -->
+  <header>
+    <div class="nav-container">
+      <a href="#" class="logo">ROOT<span>STACK</span></a>
+      <nav class="nav-links">
+        <a href="#about">Philosophy</a>
+        <a href="#skills">The Stack</a>
+        <a href="#tutorials">Tutorials</a>
+        <a href="#freelance">Freelance</a>
+      </nav>
+      <button class="astro-badge" id="astro-trigger">
+        <svg style="width: 12px; height: 12px; fill: currentColor;" viewBox="0 0 24 24">
+          <path d="M12 2L14.4 9.6H22L15.8 14.1L18.2 21.7L12 17.1L5.8 21.7L8.2 14.1L2 9.6H9.6L12 2Z" />
+        </svg>
+        Chart Aligned
+      </button>
+    </div>
+  </header>
+
+  <!-- Astro Astrology Info Sidebar -->
+  <div id="astro-sidebar">
+    <button class="sidebar-close" id="astro-close">×</button>
+    <h2 class="astro-title">Kundali Dynamics</h2>
+    
+    <div class="astro-item">
+      <div class="astro-item-header">Mula Nakshatra</div>
+      <div class="astro-item-desc">Governed by Nirriti, it rules the deep roots, foundation, and destruction of illusion. Visualized in our growing root systems, representing architectural foundation in code.</div>
+    </div>
+    <div class="astro-item">
+      <div class="astro-item-header">Makara Lagna (Capricorn)</div>
+      <div class="astro-item-desc">Saturn-ruled ascendant. Demands impeccable geometry, structured grids, military-grade spacing, and unshakeable technical discipline.</div>
+    </div>
+    <div class="astro-item">
+      <div class="astro-item-header">Mars Exalted in Lagna</div>
+      <div class="astro-item-desc">Warrior instinct. Transformed into aggressive typographic presence, high-contrast accents, and highly powerful execution.</div>
+    </div>
+    <div class="astro-item">
+      <div class="astro-item-header">Mercury in Scorpio</div>
+      <div class="astro-item-desc">Investigative intellect. Nothing surface level. Represented by the deep, cosmic navy and intense green highlights traversing the roots.</div>
+    </div>
+    <div class="astro-item">
+      <div class="astro-item-header">Venus in 10th House</div>
+      <div class="astro-item-desc">Exquisite taste and premium professional reputation. Every design asset, border, trace, and animation utilizes premium cubic-beziers.</div>
+    </div>
+    <div class="astro-item">
+      <div class="astro-item-header">Budha Aditya Yoga</div>
+      <div class="astro-item-desc">The merger of high intelligence (Mercury) and success/authority (Sun) in the 11th house, radiating intellectual mastery outward.</div>
+    </div>
+  </div>
+
+  <!-- Hero Section -->
+  <section id="hero">
+    <canvas id="hero-canvas"></canvas>
+    
+    <div class="hero-content">
+      <div class="hero-headline-container">
+        <h1 class="hero-title" id="typed-text"></h1>
+      </div>
+      <div class="hero-subtitle" id="hero-sub">
+        Python &bull; Django &bull; Frappe &bull; GenAI &bull; AWS
+      </div>
+      <div class="hero-ctas" id="hero-btns">
+        <a href="https://youtube.com/@rootstack" target="_blank" class="btn btn-primary">Watch on YouTube</a>
+        <a href="https://instagram.com/rootstackdev" target="_blank" class="btn btn-secondary">Follow on Instagram</a>
+      </div>
+    </div>
+
+    <div class="scroll-indicator">
+      scroll
+      <span></span>
+    </div>
+  </section>
+
+  <!-- About Section -->
+  <section id="about" class="reveal-el">
+    <div class="section-container">
+      <div class="section-header">
+        <span class="section-subtitle">01 / Origin</span>
+        <h2 class="section-title">The Foundation</h2>
+      </div>
+
+      <div class="about-grid">
+        <div class="about-left">
+          <!-- Animated Ring Avatar with Profile Photo integration -->
+          <div class="avatar-wrapper">
+            <div class="avatar-ring"></div>
+            <div class="avatar-ring-inner"></div>
+            <div class="avatar-glow"></div>
+            <div class="avatar-content">
+              <img src="profile.png" alt="Anirudh — RootStack Founder" onerror="this.src='https://images.unsplash.com/photo-1534528741775-53994a69daeb?q=80&w=600&auto=format&fit=crop';">
+              <div class="avatar-info-overlay">
+                <div class="avatar-name">ANIRUDH</div>
+                <div class="avatar-title">Root Developer</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="about-right">
+          <div class="about-text">
+            <div class="about-highlight">
+              "We do not build software on shallow soil. We anchor systems directly into the bedrock of architecture."
+            </div>
+            <p>
+              I am Anirudh, the architect behind RootStack. Deeply influenced by the cosmic structures of Mula Nakshatra, my craft centers around locating the core mechanics of every technical block. No abstraction is left unexamined.
+            </p>
+            <p>
+              Operating out of India, I specialize in engineering rugged Backend APIs with Django/Python, tailoring scalable workspaces in Frappe/ERPNext, designing production GenAI chains, and scaling secure systems in AWS.
+            </p>
+          </div>
+
+          <!-- Counter Stats -->
+          <div class="stats-grid">
+            <div class="stat-card">
+              <div class="stat-num" data-target="2">0</div>
+              <div class="stat-label">Years Deep Experience</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-num" data-target="1">0</div>
+              <div class="stat-label">Frappe Certified Architect</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-num" data-target="12">0</div>
+              <div class="stat-label">Real AWS Deployments</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-num" data-target="15">0</div>
+              <div class="stat-label">Clients Anchored</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Skills Section ("The Stack" Clean Structured Node Constellation) -->
+  <section id="skills" class="reveal-el">
+    <div class="section-container">
+      <div class="section-header">
+        <span class="section-subtitle">02 / Architecture</span>
+        <h2 class="section-title">The Stack</h2>
+      </div>
+
+      <p style="max-width: 600px; margin-bottom: 2rem;">
+        An elegant, structured stack representation. Hover over nodes to highlight precise technical connection paths.
+      </p>
+
+      <div class="skills-wrapper">
+        <canvas id="skills-canvas"></canvas>
+        <div class="skills-instruction">Hover nodes to trace paths</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Upcoming Tutorials -->
+  <section id="tutorials" class="reveal-el">
+    <div class="section-container">
+      <div class="section-header">
+        <span class="section-subtitle">03 / Transmission</span>
+        <h2 class="section-title" id="tutorial-title-typed">Coming to RootStack</h2>
+      </div>
+
+      <div class="tutorials-grid">
+        <!-- Card 1 (Green Glow) -->
+        <div class="trace-card" style="--card-glow: var(--accent-primary);">
+          <div class="trace-card-inner">
+            <div>
+              <span class="card-badge">Zero to Deploy</span>
+              <h3 class="card-title">Django Complete Architecture</h3>
+              <p class="card-desc">Advanced ORM scaling, custom middleware, transaction isolated testing pipelines, and clean architecture.</p>
+            </div>
+            <button class="card-btn notify-trigger" data-topic="Django Architecture">
+              Notify Me
+              <svg style="width: 14px; height: 14px; fill: currentColor;" viewBox="0 0 24 24"><path d="M12,2A10,10 0 0,0 2,12A10,10 0 0,0 12,22A10,10 0 0,0 22,12A10,10 0 0,0 12,2M17,13H13V17H11V13H7V11H11V7H13V11H17V13Z"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- Card 2 (Gold Glow) -->
+        <div class="trace-card" style="--card-glow: var(--accent-secondary);">
+          <div class="trace-card-inner">
+            <div>
+              <span class="card-badge">ERP Mastery</span>
+              <h3 class="card-title">Frappe & ERPNext Core Engine</h3>
+              <p class="card-desc">Hook customization, server-side DocType validation controllers, background scheduler engines, and robust ERP designs.</p>
+            </div>
+            <button class="card-btn notify-trigger" data-topic="Frappe & ERPNext Core">
+              Notify Me
+              <svg style="width: 14px; height: 14px; fill: currentColor;" viewBox="0 0 24 24"><path d="M12,2A10,10 0 0,0 2,12A10,10 0 0,0 12,22A10,10 0 0,0 22,12A10,10 0 0,0 12,2M17,13H13V17H11V13H7V11H11V7H13V11H17V13Z"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- Card 3 (Purple Glow) -->
+        <div class="trace-card" style="--card-glow: var(--accent-purple);">
+          <div class="trace-card-inner">
+            <div>
+              <span class="card-badge">Generative AI</span>
+              <h3 class="card-title">GenAI for Python Developers</h3>
+              <p class="card-desc">Building local agent loops, managing custom context memory, prompt safety blocks, and embedding workflows.</p>
+            </div>
+            <button class="card-btn notify-trigger" data-topic="GenAI for Python">
+              Notify Me
+              <svg style="width: 14px; height: 14px; fill: currentColor;" viewBox="0 0 24 24"><path d="M12,2A10,10 0 0,0 2,12A10,10 0 0,0 12,22A10,10 0 0,0 22,12A10,10 0 0,0 12,2M17,13H13V17H11V13H7V11H11V7H13V11H17V13Z"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- Card 4 (Green Glow) -->
+        <div class="trace-card" style="--card-glow: var(--accent-primary);">
+          <div class="trace-card-inner">
+            <div>
+              <span class="card-badge">Ops / Infra</span>
+              <h3 class="card-title">AWS Deployment Masterclass</h3>
+              <p class="card-desc">Provisioning robust VPC architectures, ECS/Fargate container orchestrations, RDS configurations, and multi-region failovers.</p>
+            </div>
+            <button class="card-btn notify-trigger" data-topic="AWS Deployment">
+              Notify Me
+              <svg style="width: 14px; height: 14px; fill: currentColor;" viewBox="0 0 24 24"><path d="M12,2A10,10 0 0,0 2,12A10,10 0 0,0 12,22A10,10 0 0,0 22,12A10,10 0 0,0 12,2M17,13H13V17H11V13H7V11H11V7H13V11H17V13Z"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- Card 5 (Gold Glow) -->
+        <div class="trace-card" style="--card-glow: var(--accent-secondary);">
+          <div class="trace-card-inner">
+            <div>
+              <span class="card-badge">REST Standard</span>
+              <h3 class="card-title">REST API Design Patterns</h3>
+              <p class="card-desc">Idempotency-key mechanisms, robust rate-limiting engines, dynamic version filtering, and strict standards.</p>
+            </div>
+            <button class="card-btn notify-trigger" data-topic="REST API Design">
+              Notify Me
+              <svg style="width: 14px; height: 14px; fill: currentColor;" viewBox="0 0 24 24"><path d="M12,2A10,10 0 0,0 2,12A10,10 0 0,0 12,22A10,10 0 0,0 22,12A10,10 0 0,0 12,2M17,13H13V17H11V13H7V11H11V7H13V11H17V13Z"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- Card 6 (Purple Glow) -->
+        <div class="trace-card" style="--card-glow: var(--accent-purple);">
+          <div class="trace-card-inner">
+            <div>
+              <span class="card-badge">Agentic Flow</span>
+              <h3 class="card-title">LangChain & Django Integration</h3>
+              <p class="card-desc">Orchestrating long-running LLM processes with Celery tasks, storing custom states, and designing reactive webhooks.</p>
+            </div>
+            <button class="card-btn notify-trigger" data-topic="LangChain & Django">
+              Notify Me
+              <svg style="width: 14px; height: 14px; fill: currentColor;" viewBox="0 0 24 24"><path d="M12,2A10,10 0 0,0 2,12A10,10 0 0,0 12,22A10,10 0 0,0 22,12A10,10 0 0,0 12,2M17,13H13V17H11V13H7V11H11V7H13V11H17V13Z"/></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Freelance Section -->
+  <section id="freelance" class="reveal-el">
+    <canvas id="freelance-canvas"></canvas>
+    <div class="section-container">
+      <div class="freelance-content">
+        <h2 class="freelance-title">Available for Selected Consultancies</h2>
+        <div class="freelance-sub">Django &bull; Frappe Customization &bull; GenAI Orchestration &bull; AWS Deployments</div>
+        <button class="btn btn-primary" id="consult-trigger">Secure Project Slot</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-container">
+      <div class="footer-logo">ROOTSTACK</div>
+      <div class="footer-tagline">Going to the root of every technology &bull; 🌱</div>
+      
+      <div class="social-links">
+        <!-- YouTube -->
+        <a href="https://youtube.com/@rootstack" target="_blank" class="social-link" aria-label="YouTube">
+          <svg viewBox="0 0 24 24">
+            <path d="M10,15L15.19,12L10,9V15M21.56,7.11C21.72,7.74 21.84,8.59 21.92,9.63C22,10.68 22,11.47 22,12C22,12.53 22,13.32 21.92,14.37C21.84,15.41 21.72,16.26 21.56,16.89C21.38,17.58 20.88,18.08 20.19,18.26C19.56,18.42 18.28,18.54 16.34,18.62C14.41,18.7 12.96,18.74 12,18.74C11.04,18.74 9.59,18.7 7.66,18.62C5.72,18.54 4.44,18.42 3.81,18.26C3.12,18.08 2.62,17.58 2.44,16.89C2.28,16.26 2.16,15.41 2.08,14.37C2,13.32 2,12.53 2,12C2,11.47 2,10.68 2.08,9.63C2.16,8.59 2.28,7.74 2.44,7.11C2.62,6.42 3.12,5.92 3.81,5.74C4.44,5.58 5.72,5.46 7.66,5.38C9.59,5.3 11.04,5.26 12,5.26C12.96,5.26 14.41,5.3 16.34,5.38C18.28,5.46 19.56,5.58 20.19,5.74C20.88,5.92 21.38,6.42 21.56,7.11Z"/>
+          </svg>
+        </a>
+        <!-- Instagram -->
+        <a href="https://instagram.com/rootstackdev" target="_blank" class="social-link" aria-label="Instagram">
+          <svg viewBox="0 0 24 24">
+            <path d="M7.8,2H16.2C19.4,2 22,4.6 22,7.8V16.2C22,19.4 19.4,22 16.2,22H7.8C4.6,22 2,19.4 2,16.2V7.8C2,4.6 4.6,2 7.8,2M12,7A5,5 0 0,0 7,12A5,5 0 0,0 12,17A5,5 0 0,0 17,12A5,5 0 0,0 12,7M12,9A3,3 0 0,1 15,12A3,3 0 0,1 12,15A3,3 0 0,1 9,12A3,3 0 0,1 12,9M18.5,4.75A1.25,1.25 0 1,0 19.75,6A1.25,1.25 0 0,0 18.5,4.75Z"/>
+          </svg>
+        </a>
+        <!-- GitHub -->
+        <a href="https://github.com" target="_blank" class="social-link" aria-label="GitHub">
+          <svg viewBox="0 0 24 24">
+            <path d="M12,2A10,10 0 0,0 2,12C2,16.42 4.87,20.17 8.84,21.5C9.34,21.58 9.5,21.27 9.5,21C9.5,20.77 9.5,20.14 9.5,19.31C6.73,19.91 6.14,17.97 6.14,17.97C5.68,16.81 5.03,16.5 5.03,16.5C4.12,15.88 5.1,15.9 5.1,15.9C6.1,15.97 6.63,16.93 6.63,16.93C7.5,18.45 8.97,18 9.54,17.76C9.63,17.11 9.89,16.67 10.17,16.42C7.95,16.17 5.62,15.31 5.62,11.5C5.62,10.41 6,9.54 6.63,8.85C6.53,8.6 6.18,7.58 6.73,6.21C6.73,6.21 7.56,5.95 9.45,7.23C10.24,7 11.08,6.91 11.92,6.9C12.76,6.91 13.6,7 14.4,7.23C16.27,5.95 17.1,6.21 17.1,6.21C17.65,7.58 17.3,8.6 17.2,8.85C17.83,9.54 18.2,10.41 18.2,11.5C18.2,15.32 15.88,16.16 13.64,16.41C14,16.73 14.3,17.34 14.3,18.28C14.3,19.63 14.3,20.72 14.3,21C14.3,21.27 14.46,21.59 14.96,21.5C18.92,20.17 21.8,16.42 21.8,12A10,10 0 0,0 12,2Z"/>
+          </svg>
+        </a>
+        <!-- LinkedIn -->
+        <a href="https://linkedin.com" target="_blank" class="social-link" aria-label="LinkedIn">
+          <svg viewBox="0 0 24 24">
+            <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.32 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.79M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/>
+          </svg>
+        </a>
+      </div>
+
+      <div class="copyright">&copy; 2026 RootStack. Deep Engineered Frameworks. All Rights Reserved.</div>
+    </div>
+
+    <!-- Mula Nakshatra Symbol Watermark -->
+    <div class="mula-watermark">
+      <svg viewBox="0 0 100 100">
+        <!-- Abstract Roots System tied together -->
+        <path d="M50 5 C50 5, 20 40, 20 70 C20 90, 50 95, 50 95 C50 95, 80 90, 80 70 C80 40, 50 5, 50 5 Z M50 15 L50 85 M50 35 L30 55 L25 50 M50 45 L70 65 L75 60 M50 55 L35 75 M50 65 L65 85" stroke="currentColor" fill="none" stroke-width="1.5"/>
+      </svg>
+    </div>
+  </footer>
+
+  <!-- Notification Custom Modal -->
+  <div class="custom-modal" id="notification-modal">
+    <div class="modal-box">
+      <button class="modal-close" id="modal-close-btn">×</button>
+      <h3 class="modal-title" id="modal-title-text">Secure Update</h3>
+      <p class="modal-desc" id="modal-desc-text">We process architecture updates with strict authority. Leave your coordinates.</p>
+      <form class="modal-form" id="modal-form-element" onsubmit="handleModalSubmit(event)">
+        <input type="email" class="modal-input" placeholder="architect@domain.com" required id="modal-email-input">
+        <button type="submit" class="btn btn-primary" style="width: 100%;">Establish Feed</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- MAIN SCRIPT LOGIC -->
+  <script>
+    // Global Constants
+    const accentPrimary = '#00ff88';
+    const accentSecondary = '#c9a84c';
+    const bgPrimary = '#0a0a0a';
+
+    // 1. PAGE LOADER REVEAL
+    window.addEventListener('load', () => {
+      const loader = document.getElementById('loader');
+      setTimeout(() => {
+        loader.style.opacity = '0';
+        setTimeout(() => {
+          loader.style.display = 'none';
+          // Initialize Hero Typography and Animations
+          startHeroTyping();
+        }, 800);
+      }, 2000);
+    });
+
+    // 2. CURSOR FOLLOW LOGIC (Disabled on Touch screens)
+    const cursorDot = document.getElementById('cc-dot');
+    const cursorGlow = document.getElementById('cc-glow');
+    let mouseX = 0, mouseY = 0;
+    let glowX = 0, glowY = 0;
+
+    const isTouchDevice = 'ontouchstart' in window || navigator.maxTouchPoints > 0;
+
+    if (!isTouchDevice) {
+      window.addEventListener('mousemove', (e) => {
+        mouseX = e.clientX;
+        mouseY = e.clientY;
+        cursorDot.style.left = mouseX + 'px';
+        cursorDot.style.top = mouseY + 'px';
+      });
+
+      // Smooth lag animation for glow
+      function updateGlowPosition() {
+        const dx = mouseX - glowX;
+        const dy = mouseY - glowY;
+        glowX += dx * 0.15;
+        glowY += dy * 0.15;
+        cursorGlow.style.left = glowX + 'px';
+        cursorGlow.style.top = glowY + 'px';
+        requestAnimationFrame(updateGlowPosition);
+      }
+      requestAnimationFrame(updateGlowPosition);
+
+      // Expand custom cursor on hoverable components
+      const hoverElements = document.querySelectorAll('a, button, .trace-card, .btn');
+      hoverElements.forEach(el => {
+        el.addEventListener('mouseenter', () => {
+          cursorGlow.style.transform = 'translate(-50%, -50%) scale(1.6)';
+          cursorGlow.style.borderColor = accentSecondary;
+          cursorGlow.style.background = 'radial-gradient(circle, rgba(201,168,76,0.08) 0%, rgba(201,168,76,0) 70%)';
+          cursorDot.style.backgroundColor = accentSecondary;
+        });
+        el.addEventListener('mouseleave', () => {
+          cursorGlow.style.transform = 'translate(-50%, -50%) scale(1)';
+          cursorGlow.style.borderColor = 'rgba(0, 255, 136, 0.3)';
+          cursorGlow.style.background = 'radial-gradient(circle, rgba(0,255,136,0.05) 0%, rgba(0,255,136,0) 70%)';
+          cursorDot.style.backgroundColor = accentPrimary;
+        });
+      });
+    } else {
+      cursorDot.style.display = 'none';
+      cursorGlow.style.display = 'none';
+    }
+
+    // 3. TYPING EFFECTS
+    function startHeroTyping() {
+      const headlineStr = "Going to the root of every technology";
+      const target = document.getElementById('typed-text');
+      let i = 0;
+      
+      function type() {
+        if (i < headlineStr.length) {
+          target.innerHTML += headlineStr.charAt(i);
+          i++;
+          setTimeout(type, 45);
+        } else {
+          // Reveal Subtitle and Buttons
+          document.getElementById('hero-sub').classList.add('visible');
+          document.getElementById('hero-btns').classList.add('visible');
+        }
+      }
+      type();
+    }
+
+    // Secondary typing effect for section 3 heading when scrolled to view
+    let tutorialTitleTyped = false;
+    function typeTutorialTitle() {
+      if (tutorialTitleTyped) return;
+      tutorialTitleTyped = true;
+      const str = "Coming to RootStack";
+      const target = document.getElementById('tutorial-title-typed');
+      target.innerHTML = "";
+      let i = 0;
+      function type() {
+        if (i < str.length) {
+          target.innerHTML += str.charAt(i);
+          i++;
+          setTimeout(type, 60);
+        }
+      }
+      type();
+    }
+
+    // 4. SCROLL ACTIVATED REVEALS & COUNTUPS
+    const revealElements = document.querySelectorAll('.reveal-el');
+    const observerOptions = {
+      root: null,
+      threshold: 0.15,
+      rootMargin: "0px"
+    };
+
+    const scrollObserver = new IntersectionObserver((entries, observer) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('active');
+          
+          // Trigger Tutorial Card Title Typing
+          if (entry.target.id === 'tutorials') {
+            typeTutorialTitle();
+          }
+
+          // Trigger Count Ups inside this section
+          const statNumbers = entry.target.querySelectorAll('.stat-num');
+          statNumbers.forEach(num => startCountUp(num));
+        }
+      });
+    }, observerOptions);
+
+    revealElements.forEach(el => scrollObserver.observe(el));
+
+    function startCountUp(el) {
+      if (el.classList.contains('counted')) return;
+      el.classList.add('counted');
+      const target = parseInt(el.getAttribute('data-target'));
+      let count = 0;
+      const duration = 1500; // ms
+      const increment = target / (duration / 16); // 60fps
+
+      function updateCount() {
+        count += increment;
+        if (count >= target) {
+          el.innerHTML = target + "+";
+        } else {
+          el.innerHTML = Math.floor(count) + "+";
+          requestAnimationFrame(updateCount);
+        }
+      }
+      updateCount();
+    }
+
+    // 5. CANVAS 1: COSMIC HERO ROOTS & CONSTELLATION PARTICLES (Mula Nakshatra core visual)
+    const heroCanvas = document.getElementById('hero-canvas');
+    const hctx = heroCanvas.getContext('2d');
+    
+    let width, height;
+    function resizeHeroCanvas() {
+      width = heroCanvas.width = window.innerWidth;
+      height = heroCanvas.height = window.innerHeight;
+    }
+    resizeHeroCanvas();
+    window.addEventListener('resize', resizeHeroCanvas);
+
+    // Particle Struct (Constellations)
+    class CosmicParticle {
+      constructor() {
+        this.x = Math.random() * width;
+        this.y = Math.random() * height;
+        this.vx = (Math.random() - 0.5) * 0.4;
+        this.vy = (Math.random() - 0.5) * 0.4;
+        this.radius = Math.random() * 1.5 + 1;
+        this.color = Math.random() > 0.5 ? accentSecondary : 'rgba(232, 220, 200, 0.4)';
+      }
+
+      update() {
+        this.x += this.vx;
+        this.y += this.vy;
+
+        // Wrap around bounds safely
+        if (this.x < 0) this.x = width;
+        if (this.x > width) this.x = 0;
+        if (this.y < 0) this.y = height;
+        if (this.y > height) this.y = 0;
+      }
+
+      draw() {
+        hctx.beginPath();
+        hctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
+        hctx.fillStyle = this.color;
+        hctx.shadowBlur = 10;
+        hctx.shadowColor = this.color;
+        hctx.fill();
+        hctx.shadowBlur = 0; // reset
+      }
+    }
+
+    // Root Branch Struct (Dynamic Growth)
+    class RootBranch {
+      constructor(x, y, angle, length, speed, depth, maxDepth) {
+        this.x = x;
+        this.y = y;
+        this.angle = angle;
+        this.length = length;
+        this.speed = speed;
+        this.depth = depth;
+        this.maxDepth = maxDepth;
+        this.history = [{ x, y }];
+        this.childBranches = [];
+        this.growing = true;
+        this.nodeColor = Math.random() > 0.5 ? accentPrimary : accentSecondary;
+      }
+
+      update() {
+        if (!this.growing) {
+          // Update children if any
+          this.childBranches.forEach(b => b.update());
+          return;
+        }
+
+        // Calculate next structural coordinate
+        const rad = (this.angle * Math.PI) / 180;
+        const nextX = this.x + Math.cos(rad) * this.speed;
+        const nextY = this.y + Math.sin(rad) * this.speed;
+
+        this.x = nextX;
+        this.y = nextY;
+        this.history.push({ x: nextX, y: nextY });
+
+        // Branching check
+        if (this.history.length > this.length) {
+          this.growing = false;
+          this.spawnBranches();
+        } else {
+          // Subtle angular fluctuation
+          this.angle += (Math.random() - 0.5) * 8;
+        }
+      }
+
+      spawnBranches() {
+        if (this.depth >= this.maxDepth) return;
+
+        // Spawn 1 to 2 branches
+        const numBranches = Math.floor(Math.random() * 2) + 1;
+        for (let i = 0; i < numBranches; i++) {
+          const splitAngle = this.angle + (Math.random() - 0.5) * 60;
+          const nextLen = this.length * 0.75;
+          const nextSpeed = this.speed * 0.9;
+          this.childBranches.push(
+            new RootBranch(this.x, this.y, splitAngle, nextLen, nextSpeed, this.depth + 1, this.maxDepth)
+          );
+        }
+      }
+
+      draw() {
+        if (this.history.length < 2) return;
+
+        hctx.beginPath();
+        hctx.moveTo(this.history[0].x, this.history[0].y);
+        for (let i = 1; i < this.history.length; i++) {
+          hctx.lineTo(this.history[i].x, this.history[i].y);
+        }
+
+        // Depth based styling
+        hctx.lineWidth = Math.max(0.5, 4.5 - this.depth * 1.2);
+        hctx.strokeStyle = this.depth % 2 === 0 ? accentPrimary : accentSecondary;
+        hctx.stroke();
+
+        // Draw node terminal nodes at branch ends
+        if (!this.growing && this.childBranches.length === 0) {
+          hctx.beginPath();
+          hctx.arc(this.x, this.y, 3, 0, Math.PI*2);
+          hctx.fillStyle = this.nodeColor;
+          hctx.shadowBlur = 10;
+          hctx.shadowColor = this.nodeColor;
+          hctx.fill();
+          hctx.shadowBlur = 0;
+        }
+
+        // Draw downstream children
+        this.childBranches.forEach(b => b.draw());
+      }
+    }
+
+    // Instantiation
+    const particles = Array.from({ length: 80 }, () => new CosmicParticle());
+    const roots = [];
+
+    // Roots start growing from bottom of view
+    function initRoots() {
+      roots.length = 0;
+      const numRootTrunks = 4;
+      for (let i = 0; i < numRootTrunks; i++) {
+        const xPos = (width / (numRootTrunks + 1)) * (i + 1) + (Math.random() - 0.5) * 50;
+        // Point upwards (angle -90 is straight up)
+        roots.push(new RootBranch(xPos, height + 10, -90 + (Math.random() - 0.5) * 20, 60, 2.5, 0, 4));
+      }
+    }
+    initRoots();
+
+    // Redraw on click for interactive WOW factor
+    window.addEventListener('click', (e) => {
+      if (e.target.closest('header, button, a, .custom-modal, #astro-sidebar, #skills-canvas')) return;
+      // Spawn root branch at coordinate
+      roots.push(new RootBranch(e.clientX, height + 10, -90 + (Math.random() - 0.5) * 30, 50, 3, 0, 3));
+    });
+
+    // Gentle global breathing variable
+    let breathingTime = 0;
+
+    // Loop
+    function animateHeroCanvas() {
+      hctx.clearRect(0, 0, width, height);
+
+      // Subtle Background Star Constellations
+      particles.forEach(p => {
+        p.update();
+        p.draw();
+      });
+
+      // Join neighboring stars
+      for (let i = 0; i < particles.length; i++) {
+        for (let j = i + 1; j < particles.length; j++) {
+          const dist = Math.hypot(particles[i].x - particles[j].x, particles[i].y - particles[j].y);
+          if (dist < 100) {
+            hctx.beginPath();
+            hctx.moveTo(particles[i].x, particles[i].y);
+            hctx.lineTo(particles[j].x, particles[j].y);
+            hctx.strokeStyle = `rgba(201, 168, 76, ${0.1 * (1 - dist / 100)})`;
+            hctx.lineWidth = 0.5;
+            hctx.stroke();
+          }
+        }
+      }
+
+      // Breathing effect on canvas roots
+      breathingTime += 0.01;
+      const pulseOpacity = 0.7 + Math.sin(breathingTime) * 0.3;
+      hctx.save();
+      hctx.globalAlpha = pulseOpacity;
+
+      // Render roots system
+      roots.forEach(r => {
+        r.update();
+        r.draw();
+      });
+      hctx.restore();
+
+      requestAnimationFrame(animateHeroCanvas);
+    }
+    animateHeroCanvas();
+
+    // 6. CANVAS 2: THE STACK CONSTELLATION (Clean, Controlled, Perfectly Disciplined)
+    const skillsCanvas = document.getElementById('skills-canvas');
+    const sctx = skillsCanvas.getContext('2d');
+    
+    let sw, sh;
+    function resizeSkillsCanvas() {
+      const parent = skillsCanvas.parentElement;
+      sw = skillsCanvas.width = parent.clientWidth;
+      sh = skillsCanvas.height = parent.clientHeight;
+    }
+    resizeSkillsCanvas();
+    window.addEventListener('resize', resizeSkillsCanvas);
+
+    // High fidelity nodes layout with clear thematic connections (Capricorn grid-balanced logic)
+    const skillsData = [
+      { id: 0, name: "Python", val: 95, color: accentPrimary, px: 0.25, py: 0.3 },
+      { id: 1, name: "Django", val: 90, color: accentPrimary, px: 0.45, py: 0.3 },
+      { id: 2, name: "Frappe", val: 88, color: accentSecondary, px: 0.2, py: 0.65 },
+      { id: 3, name: "ERPNext", val: 85, color: accentSecondary, px: 0.4, py: 0.65 },
+      { id: 4, name: "REST API", val: 92, color: accentPrimary, px: 0.65, py: 0.3 },
+      { id: 5, name: "GenAI", val: 86, color: '#7c3aed', px: 0.8, py: 0.45 },
+      { id: 6, name: "LangChain", val: 80, color: '#7c3aed', px: 0.8, py: 0.7 },
+      { id: 7, name: "AWS", val: 82, color: accentSecondary, px: 0.6, py: 0.65 },
+      { id: 8, name: "PostgreSQL", val: 85, color: accentPrimary, px: 0.45, py: 0.48 },
+      { id: 9, name: "JavaScript", val: 88, color: accentPrimary, px: 0.15, py: 0.45 },
+      { id: 10, name: "Go", val: 75, color: accentSecondary, px: 0.3, py: 0.15 }
+    ];
+
+    // Build static connection mappings to define realistic software architectures
+    const skillConnections = [
+      { from: 0, to: 1 },  // Python -> Django
+      { from: 0, to: 5 },  // Python -> GenAI
+      { from: 0, to: 10 }, // Python -> Go
+      { from: 1, to: 4 },  // Django -> REST API
+      { from: 1, to: 8 },  // Django -> PostgreSQL
+      { from: 2, to: 3 },  // Frappe -> ERPNext
+      { from: 2, to: 8 },  // Frappe -> PostgreSQL
+      { from: 2, to: 9 },  // Frappe -> JavaScript
+      { from: 5, to: 6 },  // GenAI -> LangChain
+      { from: 7, to: 1 },  // AWS -> Django
+      { from: 7, to: 3 },  // AWS -> ERPNext
+      { from: 4, to: 5 }   // REST API -> GenAI
+    ];
+
+    class ConstellationNode {
+      constructor(data) {
+        this.id = data.id;
+        this.name = data.name;
+        this.score = data.val;
+        this.color = data.color;
+        this.px = data.px;
+        this.py = data.py;
+        this.radius = 45;
+        this.hovered = false;
+        
+        // Offset phases to make breathing look organic and separate
+        this.phaseX = Math.random() * Math.PI * 2;
+        this.phaseY = Math.random() * Math.PI * 2;
+        this.speedX = 0.001 + Math.random() * 0.0015;
+        this.speedY = 0.001 + Math.random() * 0.0015;
+      }
+
+      getCoords() {
+        // Map relative coordinates to current responsive container size
+        const baseX = sw * this.px;
+        const baseY = sh * this.py;
+
+        // Apply a very tiny, slow organic drifting/floating animation (+/- 12px)
+        const dx = Math.sin(this.phaseX) * 12;
+        const dy = Math.cos(this.phaseY) * 12;
+
+        return { x: baseX + dx, y: baseY + dy };
+      }
+
+      update() {
+        this.phaseX += this.speedX;
+        this.phaseY += this.speedY;
+      }
+
+      draw() {
+        const { x, y } = this.getCoords();
+
+        sctx.save();
+        sctx.beginPath();
+        sctx.arc(x, y, this.radius, 0, Math.PI * 2);
+        
+        // Node background
+        sctx.fillStyle = this.hovered ? 'rgba(13, 17, 23, 0.95)' : 'rgba(10, 10, 10, 0.85)';
+        sctx.fill();
+
+        // Node border - subtle and crisp
+        sctx.lineWidth = this.hovered ? 2 : 1;
+        sctx.strokeStyle = this.hovered ? this.color : 'rgba(232, 220, 200, 0.15)';
+        
+        // Glowing aura on hover
+        if (this.hovered) {
+          sctx.shadowBlur = 15;
+          sctx.shadowColor = this.color;
+        }
+        sctx.stroke();
+        sctx.shadowBlur = 0; // reset
+
+        // Inner title text
+        sctx.fillStyle = this.hovered ? this.color : 'rgba(232, 220, 200, 0.9)';
+        sctx.font = `bold 10px ${getComputedStyle(document.body).getPropertyValue('--font-headline')}`;
+        sctx.textAlign = "center";
+        sctx.textBaseline = "middle";
+        sctx.fillText(this.name.toUpperCase(), x, y - 4);
+
+        // Core score percentage bar
+        sctx.fillStyle = this.hovered ? 'rgba(232, 220, 200, 0.7)' : varDimColor();
+        sctx.font = "8px Inter";
+        sctx.fillText(this.score + "% MASTERY", x, y + 12);
+
+        sctx.restore();
+      }
+    }
+
+    function varDimColor() {
+      return '#6b7280';
+    }
+
+    const skillNodes = skillsData.map(d => new ConstellationNode(d));
+
+    // Monitor hover positioning cleanly over the constellation
+    skillsCanvas.addEventListener('mousemove', (e) => {
+      const rect = skillsCanvas.getBoundingClientRect();
+      const mouseX = e.clientX - rect.left;
+      const mouseY = e.clientY - rect.top;
+
+      let hoveredNodeFound = false;
+      skillNodes.forEach(node => {
+        const coords = node.getCoords();
+        const dist = Math.hypot(coords.x - mouseX, coords.y - mouseY);
+        if (dist < node.radius) {
+          node.hovered = true;
+          hoveredNodeFound = true;
+        } else {
+          node.hovered = false;
+        }
+      });
+      document.body.style.cursor = hoveredNodeFound && !isTouchDevice ? 'none' : '';
+    });
+
+    skillsCanvas.addEventListener('mouseleave', () => {
+      skillNodes.forEach(n => n.hovered = false);
+    });
+
+    function animateSkillsCanvas() {
+      sctx.clearRect(0, 0, sw, sh);
+
+      // Check if any single node is hovered to dynamically highlight entire path structures
+      const hoveredNode = skillNodes.find(n => n.hovered);
+
+      // Draw connective lines with custom highlight parameters
+      skillConnections.forEach(conn => {
+        const fromNode = skillNodes[conn.from];
+        const toNode = skillNodes[conn.to];
+        
+        const fromCoords = fromNode.getCoords();
+        const toCoords = toNode.getCoords();
+
+        sctx.beginPath();
+        sctx.moveTo(fromCoords.x, fromCoords.y);
+        sctx.lineTo(toCoords.x, toCoords.y);
+
+        if (hoveredNode && (hoveredNode.id === fromNode.id || hoveredNode.id === toNode.id)) {
+          // Highlight connection using the active node's color scheme
+          sctx.strokeStyle = hoveredNode.color;
+          sctx.lineWidth = 1.8;
+          sctx.globalAlpha = 0.8;
+        } else {
+          // Normal elegant dim connection
+          sctx.strokeStyle = 'rgba(232, 220, 200, 0.08)';
+          sctx.lineWidth = 1;
+          sctx.globalAlpha = 0.4;
+        }
+        sctx.stroke();
+        sctx.globalAlpha = 1.0; // reset
+      });
+
+      // Update positions and render node layers
+      skillNodes.forEach(node => {
+        node.update();
+        node.draw();
+      });
+
+      requestAnimationFrame(animateSkillsCanvas);
+    }
+    animateSkillsCanvas();
+
+    // 7. CANVAS 3: FREELANCE BACKGROUND ROOT SYSTEM
+    const freelanceCanvas = document.getElementById('freelance-canvas');
+    const fctx = freelanceCanvas.getContext('2d');
+    let fw, fh;
+    
+    function resizeFreelanceCanvas() {
+      fw = freelanceCanvas.width = freelanceCanvas.parentElement.clientWidth;
+      fh = freelanceCanvas.height = freelanceCanvas.parentElement.clientHeight;
+    }
+    resizeFreelanceCanvas();
+    window.addEventListener('resize', resizeFreelanceCanvas);
+
+    // Static ambient glowing nodes tracing up and down
+    const ambientNodes = Array.from({ length: 6 }, (_, i) => ({
+      x: (fw / 7) * (i + 1),
+      y: fh * 0.5,
+      r: Math.random() * 30 + 40,
+      phase: Math.random() * Math.PI
+    }));
+
+    function animateFreelanceCanvas() {
+      fctx.clearRect(0, 0, fw, fh);
+      
+      ambientNodes.forEach(node => {
+        node.phase += 0.005;
+        const driftY = Math.sin(node.phase) * 15;
+        const finalY = node.y + driftY;
+
+        // Draw node structure
+        fctx.beginPath();
+        fctx.arc(node.x, finalY, node.r, 0, Math.PI * 2);
+        fctx.fillStyle = 'rgba(0, 255, 136, 0.02)';
+        fctx.fill();
+
+        fctx.strokeStyle = 'rgba(201, 168, 76, 0.05)';
+        fctx.stroke();
+
+        // Core electric charge
+        fctx.beginPath();
+        fctx.arc(node.x, finalY, 2, 0, Math.PI * 2);
+        fctx.fillStyle = accentSecondary;
+        fctx.shadowBlur = 10;
+        fctx.shadowColor = accentSecondary;
+        fctx.fill();
+        fctx.shadowBlur = 0;
+      });
+
+      requestAnimationFrame(animateFreelanceCanvas);
+    }
+    animateFreelanceCanvas();
+
+    // 8. INTERACTIVE COMPONENT DIALOG MODALS
+    const modal = document.getElementById('notification-modal');
+    const modalCloseBtn = document.getElementById('modal-close-btn');
+    const modalTitle = document.getElementById('modal-title-text');
+    const modalDesc = document.getElementById('modal-desc-text');
+    const modalInput = document.getElementById('modal-email-input');
+
+    // Trigger buttons
+    const notifyTriggers = document.querySelectorAll('.notify-trigger');
+    const consultTrigger = document.getElementById('consult-trigger');
+
+    notifyTriggers.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const topic = btn.getAttribute('data-topic');
+        modalTitle.innerText = `Establishing Feed`;
+        modalDesc.innerText = `Submit your communications channel to receive updates on [${topic}]. Verified, deep knowledge sequences directly to your inbox.`;
+        modalInput.value = '';
+        modal.classList.add('active');
+      });
+    });
+
+    consultTrigger.addEventListener('click', () => {
+      modalTitle.innerText = `Secure Project Slot`;
+      modalDesc.innerText = `Initiate architectural audit or full stack development deployment parameters. Anirudh reviews slot allocations within 24 hours.`;
+      modalInput.value = '';
+      modal.classList.add('active');
+    });
+
+    modalCloseBtn.addEventListener('click', () => {
+      modal.classList.remove('active');
+    });
+
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal) modal.classList.remove('active');
+    });
+
+    function handleModalSubmit(event) {
+      event.preventDefault();
+      const email = modalInput.value;
+      if (email) {
+        modalTitle.innerText = "Coordinates Saved";
+        modalDesc.innerHTML = `<span style="color: ${accentPrimary}">Established Connection.</span> Welcome to the system of RootStack. Checking digital parameters. Secure lock confirmed.`;
+        document.getElementById('modal-form-element').style.display = 'none';
+        
+        setTimeout(() => {
+          modal.classList.remove('active');
+          // Reset form layout after hiding
+          setTimeout(() => {
+            document.getElementById('modal-form-element').style.display = 'flex';
+          }, 500);
+        }, 2500);
+      }
+    }
+
+    // 9. ASTROLOGY SIDEBAR CONTROL
+    const astroSidebar = document.getElementById('astro-sidebar');
+    const astroTrigger = document.getElementById('astro-trigger');
+    const astroClose = document.getElementById('astro-close');
+
+    astroTrigger.addEventListener('click', () => {
+      astroSidebar.classList.add('active');
+    });
+
+    astroClose.addEventListener('click', () => {
+      astroSidebar.classList.remove('active');
+    });
+  </script>
+</body>
+</html>
